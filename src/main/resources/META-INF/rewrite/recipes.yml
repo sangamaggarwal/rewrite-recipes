@@ -1,0 +1,38 @@
+type: specs.openrewrite.org/v1beta/recipe
+name: org.sangamaggarwal.Logging
+displayName: logging
+description: ""
+recipeList:
+  - org.openrewrite.staticanalysis.RemoveSystemOutPrintln
+  - org.openrewrite.java.ChangePackage:
+      oldPackageName: org.panservice
+      newPackageName: com.panservice
+  - org.openrewrite.staticanalysis.CustomCodeCleanup3
+---
+type: specs.openrewrite.org/v1beta/recipe
+name: org.openrewrite.staticanalysis.CustomCodeCleanup3
+displayName: Code cleanup (custom)
+description: Automatically cleanup code, e.g. remove unnecessary parentheses,
+  simplify expressions.
+recipeList:
+  - org.openrewrite.staticanalysis.DefaultComesLast
+  - org.openrewrite.staticanalysis.EmptyBlock
+  - org.openrewrite.staticanalysis.ForLoopControlVariablePostfixOperators
+  - org.openrewrite.staticanalysis.FinalizePrivateFields
+  - org.openrewrite.java.format.MethodParamPad
+  - org.openrewrite.java.format.NoWhitespaceBefore
+  - org.openrewrite.java.format.PadEmptyForLoopComponents
+  - org.openrewrite.staticanalysis.TypecastParenPad
+  - org.openrewrite.staticanalysis.EqualsAvoidsNull
+  - org.openrewrite.staticanalysis.ExplicitInitialization
+  - org.openrewrite.staticanalysis.FallThrough
+  - org.openrewrite.staticanalysis.HideUtilityClassConstructor
+  - org.openrewrite.staticanalysis.NeedBraces
+  - org.openrewrite.staticanalysis.OperatorWrap
+  - org.openrewrite.staticanalysis.UnnecessaryParentheses
+  - org.openrewrite.staticanalysis.ReplaceThreadRunWithThreadStart
+  - org.openrewrite.staticanalysis.ChainStringBuilderAppendCalls
+  - org.openrewrite.staticanalysis.ReplaceStringBuilderWithString
+  - org.openrewrite.java.ShortenFullyQualifiedTypeReferences
+  - org.openrewrite.java.SimplifySingleElementAnnotation
+  - org.openrewrite.staticanalysis.CustomImportOrder

@@ -1,0 +1,46 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+		 xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+		 xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+	<modelVersion>4.0.0</modelVersion>
+
+	<groupId>org.sangamaggarwal</groupId>
+	<artifactId>rewrite-recipes</artifactId>
+	<version>1.0.0</version>
+	<packaging>jar</packaging>
+
+	<name>rewrite-recipes</name>
+	<description>Custom OpenRewrite recipes for Static Analysis</description>
+
+	<properties>
+		<java.version>17</java.version>
+		<rewrite.version>8.5.0</rewrite.version> <!-- You can adjust this as needed -->
+	</properties>
+
+	<repositories>
+		<repository>
+			<id>openrewrite-releases</id>
+			<url>https://maven.pkg.github.com/openrewrite/rewrite-recipe-repo</url>
+		</repository>
+	</repositories>
+
+	<dependencies>
+		<dependency>
+			<groupId>org.openrewrite</groupId>
+			<artifactId>rewrite-core</artifactId>
+			<version>${rewrite.version}</version>
+		</dependency>
+		<!-- Java cleanup recipes -->
+		<dependency>
+			<groupId>org.openrewrite.recipe</groupId>
+			<artifactId>rewrite-static-analysis</artifactId>
+			<version>2.9.0</version>
+		</dependency>
+		<!-- https://mvnrepository.com/artifact/org.openrewrite.recipe/rewrite-logging-frameworks -->
+		<dependency>
+			<groupId>org.openrewrite.recipe</groupId>
+			<artifactId>rewrite-logging-frameworks</artifactId>
+			<version>3.8.0</version>
+			<scope>runtime</scope>
+		</dependency>
+	</dependencies>
+</project>
